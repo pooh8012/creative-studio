@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Creativities Studio — Creative classes, camps &amp; parties for kids
+    </title>
+    <meta
+      name="description"
+      content="Dance, culinary, art, STEM & fashion classes, camps and parties for ages 1–18. After school, at home, and live online across 12 states."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 5 L61 38 L96 38 L68 59 L79 93 L50 72 L21 93 L32 59 L4 38 L39 38 Z' fill='%23FFC531' stroke='%232E2A4F' stroke-width='6'/></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ============================================================
+   CREATIVITIES STUDIO — concept redesign
+   Design system: "construction paper & stickers"
+   Palette: warm paper base, deep ink, 4 program colors
+   (pool = dance, sun = culinary, grape = art, coral = play)
+   ============================================================ */
+
+      :root {
+        --paper: #fff6ec;
+        --ink: #2e2a4f;
+        --coral: #ff5d4e;
+        --sun: #ffc531;
+        --pool: #2fb4a4;
+        --grape: #8a7cf5;
+        --coral-t: #ffe3dd;
+        --sun-t: #ffefc7;
+        --pool-t: #d6f1ec;
+        --grape-t: #e9e4ff;
+        --radius: 22px;
+        --border: 2.5px solid var(--ink);
+        --shadow: 0 5px 0 0 var(--ink);
+        --shadow-lift: 0 10px 0 0 var(--ink);
+        --font-display: 'Baloo 2', system-ui, sans-serif;
+        --font-body: 'Nunito Sans', system-ui, sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--font-body);
+        font-size: 17px;
+        line-height: 1.6;
+        color: var(--ink);
+        background: var(--paper);
+        overflow-x: hidden;
+      }
+      img,
+      svg {
+        display: block;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px dashed var(--grape);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-display);
+        line-height: 1.08;
+        letter-spacing: -0.01em;
+      }
+      h2 {
+        font-size: clamp(2rem, 4.5vw, 3rem);
+        font-weight: 800;
+      }
+      .eyebrow {
+        display: inline-block;
+        font-weight: 800;
+        font-size: 0.8rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 0.35em 1em;
+        border: var(--border);
+        border-radius: 999px;
+        background: #fff;
+        box-shadow: 0 3px 0 0 var(--ink);
+        margin-bottom: 1.1rem;
+      }
+      .wrap {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      section {
+        padding: 88px 0;
+      }
+      .section-head {
+        max-width: 640px;
+        margin-bottom: 3rem;
+      }
+      .section-head p {
+        margin-top: 0.8rem;
+        font-size: 1.05rem;
+        opacity: 0.85;
+      }
+
+      /* ---------- buttons ---------- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5em;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.05rem;
+        padding: 0.75em 1.6em;
+        border-radius: 999px;
+        border: var(--border);
+        box-shadow: var(--shadow);
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+        background: #fff;
+        color: var(--ink);
+      }
+      .btn:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lift);
+      }
+      .btn:active {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 0 var(--ink);
+      }
+      .btn-coral {
+        background: var(--coral);
+        color: #fff;
+      }
+      .btn-sun {
+        background: var(--sun);
+      }
+      .btn-lg {
+        font-size: 1.15rem;
+        padding: 0.85em 1.9em;
+      }
+
+      /* ---------- header ---------- */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: var(--paper);
+        border-bottom: var(--border);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 14px 24px;
+        max-width: 1240px;
+        margin: 0 auto;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        text-decoration: none;
+      }
+      .logo svg {
+        width: 34px;
+        height: 34px;
+      }
+      .logo b {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 1.35rem;
+        letter-spacing: -0.01em;
+      }
+      .logo small {
+        display: block;
+        font-weight: 800;
+        font-size: 0.62rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        margin-top: -6px;
+        opacity: 0.75;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 1.6rem;
+        list-style: none;
+      }
+      .nav-links a {
+        font-weight: 700;
+        text-decoration: none;
+        font-size: 0.98rem;
+      }
+      .nav-links a:not(.btn):hover {
+        color: var(--coral);
+      }
+      .menu-btn {
+        display: none;
+        font-family: var(--font-display);
+        font-weight: 700;
+        background: #fff;
+        border: var(--border);
+        border-radius: 12px;
+        padding: 0.4em 0.9em;
+        box-shadow: 0 3px 0 0 var(--ink);
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      /* ---------- hero ---------- */
+      .hero {
+        position: relative;
+        padding: 96px 0 110px;
+        overflow: hidden;
+      }
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 820px;
+      }
+      .hero h1 {
+        font-size: clamp(2.9rem, 8vw, 5.6rem);
+        font-weight: 800;
+      }
+      .hero h1 .line {
+        display: block;
+      }
+      .rotator {
+        position: relative;
+        display: inline-block;
+        min-width: 5.2ch;
+      }
+      .rotator .word {
+        position: relative;
+        display: inline-block;
+        z-index: 1;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+      }
+      .rotator .word.out {
+        opacity: 0;
+        transform: translateY(14px) rotate(2deg);
+      }
+      .rotator .mark {
+        position: absolute;
+        left: -0.12em;
+        right: -0.12em;
+        top: 0.5em;
+        bottom: 0.02em;
+        background: var(--pool);
+        border-radius: 10px;
+        transform: rotate(-1.6deg);
+        z-index: 0;
+        transition: background 0.4s ease;
+      }
+      .hero-sub {
+        margin: 1.4rem 0 2.2rem;
+        font-size: clamp(1.05rem, 2vw, 1.25rem);
+        max-width: 34em;
+        font-weight: 600;
+      }
+      .hero-ctas {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .hero-facts {
+        display: flex;
+        gap: 0.7rem;
+        flex-wrap: wrap;
+        margin-top: 2.4rem;
+      }
+      .chip {
+        font-weight: 800;
+        font-size: 0.85rem;
+        background: #fff;
+        border: var(--border);
+        border-radius: 999px;
+        padding: 0.45em 1.1em;
+        box-shadow: 0 3px 0 0 var(--ink);
+      }
+
+      /* floating sticker doodles */
+      .doodle {
+        position: absolute;
+        z-index: 1;
+        animation: float 5.5s ease-in-out infinite;
+      }
+      .doodle.d1 {
+        top: 8%;
+        right: 6%;
+        animation-delay: 0s;
+      }
+      .doodle.d2 {
+        top: 46%;
+        right: 16%;
+        animation-delay: -1.8s;
+      }
+      .doodle.d3 {
+        bottom: 10%;
+        right: 5%;
+        animation-delay: -3.2s;
+      }
+      .doodle.d4 {
+        top: 14%;
+        right: 30%;
+        animation-delay: -2.4s;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) rotate(var(--rot, 0deg));
+        }
+        50% {
+          transform: translateY(-14px) rotate(calc(var(--rot, 0deg) + 4deg));
+        }
+      }
+
+      /* ---------- tape marquee ---------- */
+      .tape {
+        background: var(--sun);
+        border-top: var(--border);
+        border-bottom: var(--border);
+        transform: rotate(-1.1deg) scale(1.02);
+        padding: 14px 0;
+        overflow: hidden;
+        margin: 10px 0 30px;
+      }
+      .tape-track {
+        display: flex;
+        gap: 2.5rem;
+        width: max-content;
+        animation: scroll 26s linear infinite;
+      }
+      .tape span {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 1.15rem;
+        letter-spacing: 0.1em;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 2.5rem;
+      }
+      @keyframes scroll {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ---------- programs ---------- */
+      .grid {
+        display: grid;
+        gap: 26px;
+        grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      }
+      .card {
+        background: #fff;
+        border: var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        text-decoration: none;
+      }
+      .card:hover {
+        transform: translateY(-6px) rotate(-0.4deg);
+        box-shadow: var(--shadow-lift);
+      }
+      .card-art {
+        position: relative;
+        height: 150px;
+        display: grid;
+        place-items: center;
+        border-bottom: var(--border);
+      }
+      .card-art svg {
+        width: 76px;
+        height: 76px;
+      }
+      .age {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: #fff;
+        border: var(--border);
+        border-radius: 999px;
+        font-weight: 800;
+        font-size: 0.75rem;
+        padding: 0.3em 0.85em;
+        transform: rotate(3deg);
+        box-shadow: 0 2px 0 0 var(--ink);
+      }
+      .card-body {
+        padding: 20px 22px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        flex: 1;
+      }
+      .card-body h3 {
+        font-size: 1.45rem;
+        font-weight: 800;
+      }
+      .card-body p {
+        font-size: 0.95rem;
+        opacity: 0.85;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin: 0.35rem 0 0.6rem;
+      }
+      .tags i {
+        font-style: normal;
+        font-weight: 700;
+        font-size: 0.78rem;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        padding: 0.2em 0.75em;
+        background: var(--paper);
+      }
+      .card-link {
+        margin-top: auto;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.02rem;
+      }
+      .card-link::after {
+        content: ' →';
+        transition: margin 0.15s ease;
+      }
+      .card:hover .card-link::after {
+        margin-left: 5px;
+      }
+
+      .wide-grid {
+        display: grid;
+        gap: 26px;
+        grid-template-columns: 1fr 1fr;
+        margin-top: 26px;
+      }
+      .wide-card {
+        border: var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 30px 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        text-decoration: none;
+        position: relative;
+        overflow: hidden;
+      }
+      .wide-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-lift);
+      }
+      .wide-card h3 {
+        font-size: 1.6rem;
+        font-weight: 800;
+      }
+      .wide-card p {
+        max-width: 34em;
+      }
+      .wide-card .card-link {
+        margin-top: 0.4rem;
+      }
+      .wide-card .corner {
+        position: absolute;
+        right: -18px;
+        bottom: -18px;
+        width: 120px;
+        height: 120px;
+        opacity: 0.5;
+      }
+
+      /* ---------- how it works ---------- */
+      .how {
+        background: var(--grape-t);
+        border-top: var(--border);
+        border-bottom: var(--border);
+      }
+      .steps {
+        display: grid;
+        gap: 26px;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+      .step {
+        background: #fff;
+        border: var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 28px;
+      }
+      .step-num {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 1.3rem;
+        width: 52px;
+        height: 52px;
+        display: grid;
+        place-items: center;
+        border: var(--border);
+        border-radius: 50%;
+        margin-bottom: 1rem;
+        box-shadow: 0 3px 0 0 var(--ink);
+      }
+      .step h3 {
+        font-size: 1.35rem;
+        margin-bottom: 0.4rem;
+      }
+      .step p {
+        font-size: 0.97rem;
+        opacity: 0.85;
+      }
+
+      /* ---------- testimonials ---------- */
+      .notes {
+        display: grid;
+        gap: 28px;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        align-items: start;
+      }
+      .note {
+        border: var(--border);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        padding: 26px 24px;
+        position: relative;
+        transition: transform 0.2s ease;
+      }
+      .note:hover {
+        transform: translateY(-5px) rotate(0deg) !important;
+      }
+      .note .stars {
+        color: var(--ink);
+        letter-spacing: 0.15em;
+        font-size: 1rem;
+        margin-bottom: 0.7rem;
+      }
+      .note p {
+        font-weight: 600;
+        font-size: 1rem;
+      }
+      .note footer {
+        margin-top: 1rem;
+        font-weight: 800;
+        font-size: 0.88rem;
+      }
+      .note .pin {
+        position: absolute;
+        top: -14px;
+        left: 50%;
+        width: 58px;
+        height: 20px;
+        transform: translateX(-50%) rotate(-3deg);
+        background: rgba(255, 255, 255, 0.55);
+        border: 2px solid rgba(46, 42, 79, 0.35);
+        border-radius: 4px;
+      }
+
+      /* ---------- locations ---------- */
+      .loc {
+        text-align: center;
+      }
+      .loc .section-head {
+        margin: 0 auto 2.4rem;
+      }
+      .states {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+        justify-content: center;
+        max-width: 840px;
+        margin: 0 auto;
+      }
+      .state {
+        font-family: var(--font-display);
+        font-weight: 700;
+        background: #fff;
+        border: var(--border);
+        border-radius: 14px;
+        padding: 0.5em 1.2em;
+        box-shadow: 0 3px 0 0 var(--ink);
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+      .state:hover {
+        transform: translateY(-4px) rotate(-2deg);
+      }
+      .state.online {
+        background: var(--sun);
+      }
+
+      /* ---------- CTA banner ---------- */
+      .cta-wave {
+        display: block;
+        width: 100%;
+        margin-bottom: -2px;
+      }
+      .cta {
+        background: var(--ink);
+        color: var(--paper);
+        padding: 80px 0 96px;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta .wrap {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+      }
+      .cta h2 {
+        color: #fff;
+        font-size: clamp(2.2rem, 5vw, 3.4rem);
+      }
+      .cta p {
+        margin: 1rem auto 2rem;
+        max-width: 36em;
+        font-size: 1.1rem;
+        opacity: 0.9;
+      }
+      .cta .btn {
+        border-color: #fff;
+        box-shadow: 0 5px 0 0 rgba(255, 255, 255, 0.85);
+      }
+      .cta .btn:hover {
+        box-shadow: 0 10px 0 0 rgba(255, 255, 255, 0.85);
+      }
+      .cta-contact {
+        margin-top: 2.2rem;
+        font-weight: 700;
+        opacity: 0.9;
+      }
+      .cta-contact a {
+        color: var(--sun);
+        text-decoration: none;
+      }
+      .cta-contact a:hover {
+        text-decoration: underline;
+      }
+      .cta .doodle {
+        opacity: 0.9;
+      }
+      .cta .c1 {
+        top: 14%;
+        left: 6%;
+      }
+      .cta .c2 {
+        bottom: 16%;
+        right: 7%;
+      }
+
+      /* ---------- FAQ ---------- */
+      .faq-list {
+        max-width: 760px;
+      }
+      details {
+        background: #fff;
+        border: var(--border);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        margin-bottom: 16px;
+        overflow: hidden;
+      }
+      summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 20px 24px;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.12rem;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary .plus {
+        width: 34px;
+        height: 34px;
+        flex: none;
+        border: var(--border);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 1.2rem;
+        background: var(--sun-t);
+        transition: transform 0.25s ease;
+      }
+      details[open] .plus {
+        transform: rotate(45deg);
+        background: var(--coral-t);
+      }
+      details p {
+        padding: 0 24px 22px;
+        max-width: 56em;
+        opacity: 0.9;
+      }
+
+      /* ---------- footer ---------- */
+      footer.site {
+        border-top: var(--border);
+        padding: 64px 0 40px;
+        background: var(--paper);
+      }
+      .foot-grid {
+        display: grid;
+        gap: 40px;
+        grid-template-columns: 1.4fr 1fr 1.2fr;
+      }
+      .foot-grid h4 {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 1.05rem;
+        margin-bottom: 0.9rem;
+      }
+      .foot-grid ul {
+        list-style: none;
+      }
+      .foot-grid li {
+        margin-bottom: 0.5rem;
+      }
+      .foot-grid a {
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .foot-grid a:hover {
+        color: var(--coral);
+      }
+      .news-form {
+        display: flex;
+        gap: 0.6rem;
+        margin-top: 0.4rem;
+        flex-wrap: wrap;
+      }
+      .news-form input {
+        flex: 1;
+        min-width: 200px;
+        font-family: var(--font-body);
+        font-size: 1rem;
+        padding: 0.7em 1.1em;
+        border: var(--border);
+        border-radius: 999px;
+        background: #fff;
+      }
+      .news-thanks {
+        display: none;
+        font-weight: 800;
+        color: var(--pool);
+        margin-top: 0.6rem;
+      }
+      .foot-bottom {
+        margin-top: 48px;
+        padding-top: 24px;
+        border-top: 2px dashed rgba(46, 42, 79, 0.3);
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        font-size: 0.88rem;
+        font-weight: 600;
+        opacity: 0.8;
+      }
+
+      /* ---------- scroll reveal ---------- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px) rotate(var(--r, 0deg));
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: translateY(0) rotate(var(--rf, 0deg));
+      }
+
+      /* ---------- responsive ---------- */
+      @media (max-width: 860px) {
+        section {
+          padding: 64px 0;
+        }
+        .menu-btn {
+          display: block;
+        }
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          background: var(--paper);
+          border-bottom: var(--border);
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 20px 24px;
+          gap: 1.1rem;
+        }
+        .nav-links.open {
+          display: flex;
+        }
+        .wide-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding: 64px 0 80px;
+        }
+        .doodle.d2,
+        .doodle.d4 {
+          display: none;
+        }
+        .foot-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ---------- reduced motion ---------- */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= HEADER ================= -->
+    <header>
+      <nav class="nav" aria-label="Main">
+        <a class="logo" href="#top" aria-label="Creativities Studio home">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path
+              d="M50 5 L61 38 L96 38 L68 59 L79 93 L50 72 L21 93 L32 59 L4 38 L39 38 Z"
+              fill="#FFC531"
+              stroke="#2E2A4F"
+              stroke-width="6"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span><b>creativities</b><small>studio</small></span>
+        </a>
+        <button
+          class="menu-btn"
+          aria-expanded="false"
+          aria-controls="nav-links"
+          onclick="toggleMenu(this)"
+        >
+          Menu
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#programs">Classes</a></li>
+          <li><a href="#camps">Camps</a></li>
+          <li><a href="#parties">Parties</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li>
+            <a
+              class="btn btn-coral"
+              href="https://www.creativitiesstudio.com/allclasses"
+              target="_blank"
+              rel="noopener"
+              >Enroll now</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- ================= HERO ================= -->
+      <section class="hero">
+        <!-- sticker doodles -->
+        <svg
+          class="doodle d1"
+          style="--rot: 8deg"
+          width="90"
+          height="90"
+          viewBox="0 0 100 100"
+          aria-hidden="true"
+        >
+          <path
+            d="M50 6 L60 38 L94 38 L66 58 L76 92 L50 71 L24 92 L34 58 L6 38 L40 38 Z"
+            fill="#FFC531"
+            stroke="#2E2A4F"
+            stroke-width="5"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <svg
+          class="doodle d2"
+          style="--rot: -6deg"
+          width="74"
+          height="74"
+          viewBox="0 0 100 100"
+          aria-hidden="true"
+        >
+          <path
+            d="M50 88 C20 66 8 46 16 30 C22 17 40 14 50 30 C60 14 78 17 84 30 C92 46 80 66 50 88 Z"
+            fill="#FF5D4E"
+            stroke="#2E2A4F"
+            stroke-width="5"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <svg
+          class="doodle d3"
+          style="--rot: 5deg"
+          width="86"
+          height="86"
+          viewBox="0 0 100 100"
+          aria-hidden="true"
+        >
+          <path
+            d="M58 6 L30 54 L48 54 L40 94 L74 42 L54 42 Z"
+            fill="#8A7CF5"
+            stroke="#2E2A4F"
+            stroke-width="5"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <svg
+          class="doodle d4"
+          style="--rot: -10deg"
+          width="70"
+          height="42"
+          viewBox="0 0 120 60"
+          aria-hidden="true"
+        >
+          <path
+            d="M8 40 Q22 10 36 40 Q50 70 64 40 Q78 10 92 40 Q104 62 114 40"
+            fill="none"
+            stroke="#2FB4A4"
+            stroke-width="9"
+            stroke-linecap="round"
+          />
+        </svg>
+
+        <div class="wrap hero-inner">
+          <span class="eyebrow">Classes · Camps · Parties · Ages 1–18</span>
+          <h1>
+            <span class="line">Where kids</span>
+            <span class="line"
+              ><span class="rotator"
+                ><span class="mark" id="mark"></span
+                ><span class="word" id="word">dance</span></span
+              >.</span
+            >
+          </h1>
+          <p class="hero-sub">
+            Creative classes, camps &amp; birthday parties led by professional
+            educators — after school, at home, and live online.
+          </p>
+          <div class="hero-ctas">
+            <a
+              class="btn btn-coral btn-lg"
+              href="https://www.creativitiesstudio.com/allclasses"
+              target="_blank"
+              rel="noopener"
+              >Browse classes</a
+            >
+            <a
+              class="btn btn-lg"
+              href="https://www.creativitiesstudio.com/parties"
+              target="_blank"
+              rel="noopener"
+              >Book a party</a
+            >
+          </div>
+          <div class="hero-facts">
+            <span class="chip">Ages 1–18</span>
+            <span class="chip">12 states + online</span>
+            <span class="chip">After school · camps · private lessons</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAPE MARQUEE ================= -->
+      <div class="tape" aria-hidden="true">
+        <div class="tape-track">
+          <span
+            >DANCE ✦ CULINARY ✦ ART ✦ STEM ✦ FASHION ✦ YOGA ✦ CAMPS ✦ PARTIES
+            ✦&nbsp;</span
+          >
+          <span
+            >DANCE ✦ CULINARY ✦ ART ✦ STEM ✦ FASHION ✦ YOGA ✦ CAMPS ✦ PARTIES
+            ✦&nbsp;</span
+          >
+        </div>
+      </div>
+
+      <!-- ================= PROGRAMS ================= -->
+      <section id="programs">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">Our programs</span>
+            <h2>Find their thing</h2>
+            <p>
+              Every kid has a spark. Pick a program by age and interest — small
+              groups, big encouragement, real skills.
+            </p>
+          </div>
+
+          <div class="grid">
+            <!-- Dance & Yoga -->
+            <a
+              class="card reveal"
+              style="--r: -1deg"
+              href="https://www.creativitiesstudio.com/dance"
+              target="_blank"
+              rel="noopener"
+            >
+              <div class="card-art" style="background: var(--pool-t)">
+                <span class="age">Ages 2–14</span>
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <circle
+                    cx="50"
+                    cy="24"
+                    r="12"
+                    fill="#fff"
+                    stroke="#2E2A4F"
+                    stroke-width="5"
+                  />
+                  <path
+                    d="M50 36 C38 50 30 58 20 62 M50 36 C62 50 70 58 80 62 M50 36 L50 66 M50 66 C42 78 36 86 30 92 M50 66 C58 78 64 86 70 92"
+                    fill="none"
+                    stroke="#2E2A4F"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M14 30 Q20 20 28 26"
+                    fill="none"
+                    stroke="#2FB4A4"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M72 22 Q80 14 86 22"
+                    fill="none"
+                    stroke="#2FB4A4"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <div class="card-body">
+                <h3>Dance &amp; Yoga</h3>
+                <p>
+                  Ballet basics to hip-hop energy, plus calm-and-stretch yoga
+                  for growing bodies.
+                </p>
+                <div class="tags">
+                  <i>Ballet</i><i>Hip-hop</i><i>Creative movement</i><i>Yoga</i>
+                </div>
+                <span class="card-link">Enroll</span>
+              </div>
+            </a>
+
+            <!-- Culinary -->
+            <a
+              class="card reveal"
+              style="--r: 1deg"
+              href="https://www.creativitiesstudio.com/culinaryarts"
+              target="_blank"
+              rel="noopener"
+            >
+              <div class="card-art" style="background: var(--sun-t)">
+                <span class="age">Ages 4–14</span>
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <path
+                    d="M30 46 C18 46 14 32 26 28 C26 16 44 12 50 22 C56 12 74 16 74 28 C86 32 82 46 70 46 Z"
+                    fill="#fff"
+                    stroke="#2E2A4F"
+                    stroke-width="5"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M30 46 L32 78 Q50 84 68 78 L70 46"
+                    fill="#fff"
+                    stroke="#2E2A4F"
+                    stroke-width="5"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M42 58 L42 70 M50 58 L50 72 M58 58 L58 70"
+                    stroke="#FFC531"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <div class="card-body">
+                <h3>Culinary Arts</h3>
+                <p>
+                  Little chefs measure, mix, and taste their way through real
+                  recipes and kitchen skills.
+                </p>
+                <div class="tags">
+                  <i>Baking</i><i>Kitchen skills</i><i>World cuisine</i>
+                </div>
+                <span class="card-link">Enroll</span>
+              </div>
+            </a>
+
+            <!-- Art, STEM & Fashion -->
+            <a
+              class="card reveal"
+              style="--r: -1deg"
+              href="https://www.creativitiesstudio.com/artstemfashion"
+              target="_blank"
+              rel="noopener"
+            >
+              <div class="card-art" style="background: var(--grape-t)">
+                <span class="age">Ages 3–14</span>
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <path
+                    d="M76 14 L86 24 L38 72 L24 76 L28 62 Z"
+                    fill="#fff"
+                    stroke="#2E2A4F"
+                    stroke-width="5"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M70 20 L80 30" stroke="#2E2A4F" stroke-width="5" />
+                  <path
+                    d="M20 88 Q34 78 30 66"
+                    fill="none"
+                    stroke="#8A7CF5"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                  />
+                  <circle
+                    cx="16"
+                    cy="24"
+                    r="7"
+                    fill="#8A7CF5"
+                    stroke="#2E2A4F"
+                    stroke-width="4"
+                  />
+                </svg>
+              </div>
+              <div class="card-body">
+                <h3>Art, STEM &amp; Fashion</h3>
+                <p>
+                  Draw, paint, experiment, and design — where imagination meets
+                  making.
+                </p>
+                <div class="tags">
+                  <i>Drawing</i><i>Painting</i><i>STEM labs</i><i>Sewing</i>
+                </div>
+                <span class="card-link">Enroll</span>
+              </div>
+            </a>
+
+            <!-- Create Play Grow -->
+            <a
+              class="card reveal"
+              style="--r: 1deg"
+              href="https://www.creativitiesstudio.com/create-play-grow"
+              target="_blank"
+              rel="noopener"
+            >
+              <div class="card-art" style="background: var(--coral-t)">
+                <span class="age">Ages 1–4</span>
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <rect
+                    x="22"
+                    y="50"
+                    width="26"
+                    height="26"
+                    rx="5"
+                    fill="#fff"
+                    stroke="#2E2A4F"
+                    stroke-width="5"
+                  />
+                  <rect
+                    x="52"
+                    y="50"
+                    width="26"
+                    height="26"
+                    rx="5"
+                    fill="#FF5D4E"
+                    stroke="#2E2A4F"
+                    stroke-width="5"
+                  />
+                  <rect
+                    x="37"
+                    y="22"
+                    width="26"
+                    height="26"
+                    rx="5"
+                    fill="#FFC531"
+                    stroke="#2E2A4F"
+                    stroke-width="5"
+                  />
+                  <circle cx="35" cy="63" r="3.5" fill="#2E2A4F" />
+                  <circle cx="65" cy="63" r="3.5" fill="#fff" />
+                  <circle cx="50" cy="35" r="3.5" fill="#2E2A4F" />
+                </svg>
+              </div>
+              <div class="card-body">
+                <h3>Create, Play &amp; Grow</h3>
+                <p>
+                  Music, movement, and sensory play built for our littlest
+                  creators — caregivers welcome.
+                </p>
+                <div class="tags">
+                  <i>Music</i><i>Movement</i><i>Sensory play</i>
+                </div>
+                <span class="card-link">Enroll</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- wide cards -->
+          <div class="wide-grid">
+            <a
+              class="wide-card reveal"
+              id="camps"
+              style="background: var(--sun-t)"
+              href="https://www.creativitiesstudio.com/summer2026"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="eyebrow" style="align-self: flex-start"
+                >Now enrolling</span
+              >
+              <h3>Summer 2026 Camps</h3>
+              <p>
+                Weekly themed camps all summer long — dance, art, and culinary
+                adventures with new projects every day.
+              </p>
+              <span class="card-link">See summer schedule</span>
+              <svg class="corner" viewBox="0 0 100 100" aria-hidden="true">
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="34"
+                  fill="none"
+                  stroke="#2E2A4F"
+                  stroke-width="6"
+                />
+                <path
+                  d="M50 30 L50 52 L66 60"
+                  fill="none"
+                  stroke="#2E2A4F"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </a>
+            <a
+              class="wide-card reveal"
+              id="parties"
+              style="background: var(--coral-t)"
+              href="https://www.creativitiesstudio.com/parties"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="eyebrow" style="align-self: flex-start"
+                >Birthdays &amp; events</span
+              >
+              <h3>Parties they'll remember</h3>
+              <p>
+                A dance party, art party, or baking party — we bring the
+                instructor, the supplies, and the fun to you.
+              </p>
+              <span class="card-link">Plan a party</span>
+              <svg class="corner" viewBox="0 0 100 100" aria-hidden="true">
+                <path
+                  d="M50 90 L28 34 L72 34 Z"
+                  fill="none"
+                  stroke="#2E2A4F"
+                  stroke-width="6"
+                  stroke-linejoin="round"
+                />
+                <circle cx="50" cy="22" r="8" fill="#2E2A4F" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= HOW IT WORKS ================= -->
+      <section class="how">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">For parents</span>
+            <h2>Easy for you, magic for them</h2>
+          </div>
+          <div class="steps">
+            <div class="step reveal" style="--r: -1deg">
+              <div class="step-num" style="background: var(--pool-t)">1</div>
+              <h3>Pick their thing</h3>
+              <p>
+                Browse classes by age and interest — from first pliés to first
+                recipes.
+              </p>
+            </div>
+            <div class="step reveal" style="--r: 1deg">
+              <div class="step-num" style="background: var(--sun-t)">2</div>
+              <h3>We come to you</h3>
+              <p>
+                At school, at home, at your event, or live online — wherever
+                works for your family.
+              </p>
+            </div>
+            <div class="step reveal" style="--r: -1deg">
+              <div class="step-num" style="background: var(--coral-t)">3</div>
+              <h3>Watch them glow</h3>
+              <p>
+                Enthusiastic professional educators, small groups, and skills
+                kids are proud to show off.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TESTIMONIALS ================= -->
+      <section id="reviews">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">Happy families</span>
+            <h2>What parents are saying</h2>
+          </div>
+          <!-- NOTE FOR CLIENT: paraphrased from your real site reviews — easy to swap in full quotes -->
+          <div class="notes">
+            <blockquote
+              class="note reveal"
+              style="background: var(--sun-t); --r: -2deg; --rf: -1.5deg"
+            >
+              <span class="pin" aria-hidden="true"></span>
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>
+                "My very picky 6-year-old loved every minute — the moves, the
+                music, and a teacher who talks to her like a big kid."
+              </p>
+              <footer>— Kat K., dance parent</footer>
+            </blockquote>
+            <blockquote
+              class="note reveal"
+              style="background: var(--pool-t); --r: 2deg; --rf: 1.5deg"
+            >
+              <span class="pin" aria-hidden="true"></span>
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>
+                "My 4-year-old stayed engaged the whole class, drawing and
+                chatting away. She can't wait for the next one."
+              </p>
+              <footer>— Solomon L., art parent</footer>
+            </blockquote>
+            <blockquote
+              class="note reveal"
+              style="background: var(--coral-t); --r: -2deg; --rf: -1.5deg"
+            >
+              <span class="pin" aria-hidden="true"></span>
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>
+                "Ballet technique explained so a 6-year-old actually gets it.
+                Miss Emily is an absolute gem."
+              </p>
+              <footer>— Caitlin H., ballet parent</footer>
+            </blockquote>
+            <blockquote
+              class="note reveal"
+              style="background: var(--grape-t); --r: 2deg; --rf: 1.5deg"
+            >
+              <span class="pin" aria-hidden="true"></span>
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p>
+                "Within months my 3-year-old could do her pliés and all five
+                positions on demand. She adores every class."
+              </p>
+              <footer>— Natasha S., toddler ballet parent</footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= LOCATIONS ================= -->
+      <section class="loc" style="padding-top: 20px">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">Where we teach</span>
+            <h2>From New York to Texas — and online, everywhere</h2>
+          </div>
+          <div class="states reveal">
+            <span class="state">Connecticut</span>
+            <span class="state">Florida</span>
+            <span class="state">Illinois</span>
+            <span class="state">Louisiana</span>
+            <span class="state">Massachusetts</span>
+            <span class="state">New Jersey</span>
+            <span class="state">New York</span>
+            <span class="state">North Carolina</span>
+            <span class="state">Ohio</span>
+            <span class="state">Pennsylvania</span>
+            <span class="state">South Carolina</span>
+            <span class="state">Texas</span>
+            <span class="state online">✦ Live online</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FAQ ================= -->
+      <section id="faq" style="padding-top: 40px">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="eyebrow">Questions?</span>
+            <h2>Good to know</h2>
+          </div>
+          <div class="faq-list reveal">
+            <details>
+              <summary>
+                What ages do you teach? <span class="plus">+</span>
+              </summary>
+              <p>
+                Ages 1 to 18. Create, Play &amp; Grow welcomes our littlest
+                creators (with a caregiver), while classes, camps, and private
+                lessons run all the way through the teen years.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Where do classes happen? <span class="plus">+</span>
+              </summary>
+              <p>
+                Wherever works for you — at schools as after-school enrichment,
+                in your home for private lessons, at your venue for parties, and
+                live online for families anywhere.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Do you do birthday parties? <span class="plus">+</span>
+              </summary>
+              <p>
+                Yes! Choose a dance, art, or baking theme and we handle the rest
+                — instructor, supplies, music, and activities matched to your
+                child's age.
+              </p>
+            </details>
+            <details>
+              <summary>How do I enroll? <span class="plus">+</span></summary>
+              <p>
+                Browse the class schedule and enroll online in a couple of
+                minutes. Questions first? Call
+                <a href="tel:+19294545212">(929) 454-5212</a> or email
+                <a href="mailto:info@creativitiesstudio.com"
+                  >info@creativitiesstudio.com</a
+                >.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CTA ================= -->
+      <svg
+        class="cta-wave"
+        viewBox="0 0 1440 70"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 70 L0 40 Q120 6 240 36 T480 36 T720 36 T960 36 T1200 36 T1440 36 L1440 70 Z"
+          fill="#2E2A4F"
+        />
+      </svg>
+      <div class="cta">
+        <svg
+          class="doodle c1"
+          style="--rot: -8deg"
+          width="80"
+          height="80"
+          viewBox="0 0 100 100"
+          aria-hidden="true"
+        >
+          <path
+            d="M50 6 L60 38 L94 38 L66 58 L76 92 L50 71 L24 92 L34 58 L6 38 L40 38 Z"
+            fill="#FFC531"
+            stroke="#FFF6EC"
+            stroke-width="5"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <svg
+          class="doodle c2"
+          style="--rot: 10deg"
+          width="70"
+          height="70"
+          viewBox="0 0 100 100"
+          aria-hidden="true"
+        >
+          <path
+            d="M50 88 C20 66 8 46 16 30 C22 17 40 14 50 30 C60 14 78 17 84 30 C92 46 80 66 50 88 Z"
+            fill="#FF5D4E"
+            stroke="#FFF6EC"
+            stroke-width="5"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <div class="wrap">
+          <h2>Ready to get creative?</h2>
+          <p>
+            Spots in classes and Summer 2026 camps fill fast. Find the perfect
+            fit for your kid today.
+          </p>
+          <a
+            class="btn btn-sun btn-lg"
+            href="https://www.creativitiesstudio.com/allclasses"
+            target="_blank"
+            rel="noopener"
+            >Enroll today</a
+          >
+          <p class="cta-contact">
+            Or say hi: <a href="tel:+19294545212">(929) 454-5212</a> ·
+            <a href="mailto:info@creativitiesstudio.com"
+              >info@creativitiesstudio.com</a
+            >
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site">
+      <div class="wrap foot-grid">
+        <div>
+          <a class="logo" href="#top" style="margin-bottom: 1rem">
+            <svg
+              viewBox="0 0 100 100"
+              aria-hidden="true"
+              width="30"
+              height="30"
+            >
+              <path
+                d="M50 5 L61 38 L96 38 L68 59 L79 93 L50 72 L21 93 L32 59 L4 38 L39 38 Z"
+                fill="#FFC531"
+                stroke="#2E2A4F"
+                stroke-width="6"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span><b>creativities</b><small>studio</small></span>
+          </a>
+          <p style="max-width: 26em; margin-top: 0.8rem">
+            Interactive, engaging classes, camps &amp; parties for kids — in
+            person across 12 states and live online.
+          </p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li>
+              <a
+                href="https://www.creativitiesstudio.com/allclasses"
+                target="_blank"
+                rel="noopener"
+                >All classes</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.creativitiesstudio.com/summer2026"
+                target="_blank"
+                rel="noopener"
+                >Summer 2026</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.creativitiesstudio.com/parties"
+                target="_blank"
+                rel="noopener"
+                >Parties</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.creativitiesstudio.com/our-team"
+                target="_blank"
+                rel="noopener"
+                >Our team</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.creativitiesstudio.com/faq"
+                target="_blank"
+                rel="noopener"
+                >FAQ</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4>Stay in the loop</h4>
+          <p style="font-size: 0.95rem">
+            New classes, camp dates &amp; events — straight to your inbox.
+          </p>
+          <form class="news-form" onsubmit="return newsletter(event)">
+            <input
+              type="email"
+              required
+              placeholder="you@email.com"
+              aria-label="Email address"
+            />
+            <button class="btn btn-coral" type="submit">Sign up</button>
+          </form>
+          <p class="news-thanks" id="news-thanks">
+            You're on the list — thank you! ✦
+          </p>
+          <p style="margin-top: 1.2rem; font-weight: 700">
+            <a href="tel:+19294545212">(929) 454-5212</a><br />
+            <a href="mailto:info@creativitiesstudio.com"
+              >info@creativitiesstudio.com</a
+            >
+          </p>
+        </div>
+      </div>
+      <div class="wrap foot-bottom">
+        <span>© 2026 Creativities Studio · Instagram · Facebook</span>
+        <span>Concept redesign by [Your Name] · [your@email.com]</span>
+      </div>
+    </footer>
+
+    <script>
+      /* ---------- rotating hero verb (maps to the 4 program colors) ---------- */
+      (function () {
+        var reduce = window.matchMedia(
+          '(prefers-reduced-motion: reduce)'
+        ).matches;
+        var words = [
+          { t: 'dance', c: '#2FB4A4' },
+          { t: 'bake', c: '#FFC531' },
+          { t: 'paint', c: '#8A7CF5' },
+          { t: 'build', c: '#FF5D4E' },
+        ];
+        var i = 0,
+          w = document.getElementById('word'),
+          m = document.getElementById('mark');
+        if (reduce)
+          return; /* keep first word static for reduced-motion users */
+        setInterval(function () {
+          w.classList.add('out');
+          setTimeout(function () {
+            i = (i + 1) % words.length;
+            w.textContent = words[i].t;
+            m.style.background = words[i].c;
+            w.classList.remove('out');
+          }, 300);
+        }, 2600);
+      })();
+
+      /* ---------- scroll reveal ---------- */
+      (function () {
+        var els = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          els.forEach(function (e) {
+            e.classList.add('in');
+          });
+          return;
+        }
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) {
+                en.target.classList.add('in');
+                io.unobserve(en.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        els.forEach(function (e) {
+          io.observe(e);
+        });
+      })();
+
+      /* ---------- mobile menu ---------- */
+      function toggleMenu(btn) {
+        var links = document.getElementById('nav-links');
+        var open = links.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open);
+        btn.textContent = open ? 'Close' : 'Menu';
+      }
+
+      /* ---------- demo newsletter ---------- */
+      function newsletter(e) {
+        e.preventDefault();
+        e.target.style.display = 'none';
+        document.getElementById('news-thanks').style.display = 'block';
+        return false;
+      }
+    </script>
+  </body>
+</html>
